@@ -6,7 +6,7 @@ The code lives in private repositories. This page is the tour: what each project
 
 ## It started with one Telegram bot
 
-At first there was a single bot. I'd text it, and it would file things in Notion. Then it learned to listen to voice notes, read photos, check my calendar and draft emails, and it grew into a sprawling n8n machine with dozens of workflows. Now a team of specialized Grok Bots runs most of my day, and many of those workflows work quietly behind them.
+At first there was a single bot. I'd text it, and it would file things in Notion. Then it learned to listen to voice notes, read photos, check my calendar and draft emails, and it grew into a sprawling n8n machine with dozens of workflows. Now a team of specialized Grok Bots runs most of my day, and many of those workflows work quietly behind them. The whole story, era by era, is in [the history of my workflows](https://github.com/colinkleT/projects/blob/main/HISTORY.md).
 
 ## How I built it
 
