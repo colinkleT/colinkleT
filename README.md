@@ -1,49 +1,44 @@
 # Hi, I'm Colin
 
-I'm a builder at MIT. I like turning everyday chores into software that just handles them, and over the last year that turned into a personal stack of AI automations and agents built on n8n, Telegram, Notion and Cloudflare. I also build tools for Camel.
+In the summer of 2025, I started experimenting with Telegram bots and Zapier. All I wanted was a shortcut: send a message and have it land in my Notion to-do database. That one shortcut eventually grew into a network of automations hosted on n8n, connecting my calendars, email, Notion, meeting recordings and more.
 
-The code lives in private repositories. This page is the tour: what each project does and how it's built, without the line-by-line code. For the full tour, with architecture diagrams and the story behind each project, see [my projects portfolio](https://github.com/colinkleT/projects).
+In September 2026, I started using Grok Bot and gradually moved more of my day-to-day tasks over to it. What used to require building a dedicated workflow can now often be accomplished by talking to a bot, connecting the right accounts and teaching it my preferences.
 
-## It started with one Telegram bot
-
-At first there was a single bot. I'd text it, and it would file things in Notion. Then it learned to listen to voice notes, read photos, check my calendar and draft emails, and it grew into a sprawling n8n machine with dozens of workflows. Now a team of specialized Grok Bots runs most of my day, and many of those workflows work quietly behind them. The whole story, era by era, is in [the history of my workflows](https://github.com/colinkleT/projects/blob/main/HISTORY.md).
-
-## How I built it
-
-I didn't write all of this by hand, and I didn't write it with just one tool either. Early on, I built the scripts and workflows with a mix of Claude Code and Grok.
-
-When Grok Bot came out, I made a Grok Bot called **Developer** and connected it to my GitHub, and it wrote a lot of these scripts too. I also got a Cursor premium plan, and used Cursor and Grok Bot to build the rest.
-
-Along the way I started moving a lot of my n8n and Telegram workflows onto Grok Bot, because it just made more sense: a set of specialized bots, each with its own job, instead of one giant workflow trying to do everything.
-
-I've also downloaded Grok Build, but I haven't explored it as much as I'd like yet. It's next on my list.
+I'm a junior at MIT, and between classes, soccer, Greek life and student organizations, I'm constantly looking for ways to spend less time on tedious work. Since September 13, my Grok Bots have handled more than 12,000 messages across a team of specialists. The infrastructure I built before Grok Bot still does a lot of the work behind the scenes.
 
 ## What I've built
 
-- **Meeting recording pipeline.** Meetings in, organized notes out. Recordings from Fireflies and Plaud become structured Notion pages. Grok 4.7 does the main transcript processing; Claude handles the Notion writes. 86 nodes, plus a 23-node sweeper that catches anything that slipped through.
-- **When Free.** "When am I free?" answered properly. A Cloudflare Worker reads my Google Calendars, applies my scheduling rules, and replies in Telegram with free times I can forward. Grok rewords the answer when I tweak it.
-- **Article reader and Reading Library.** Read with your eyes, listen with your ears, same word at the same time. A Cloudflare reader with an iPhone app reads articles aloud in a Grok voice while the current word is highlighted. A Reading Library bot posts a morning reading list with Listen links.
-- **MIT Dining digest.** Lunch, decided by 11am. Every day it reads the menus of five MIT dining halls and picks out what's actually worth walking for, using Claude.
-- **Notion and Telegram agent, and MCP Hub.** The original bot, all grown up. It takes text, voice notes (transcribed by Grok speech-to-text) and photos, then files or looks things up in Notion. The MCP Hub gives agents one toolbox for Notion, calendars, email and Drive. At 196 nodes, the agent is the biggest workflow I have.
-- **Link Agent.** Brain-dump it, and it files it. Quick notes, voice notes and photos from Telegram get sorted into the right Notion database.
-- **Email writer.** Sounds like me, waits for me. It drafts emails in my voice from a short request and never sends anything on its own.
-- **Camel.** An event report app that turns a Camel event's attendance into a one-page report, and camel-hub, a searchable archive, built with teammates, that links every Camel event with the emails that promoted it.
+- **When Free.** I don't like sending people Calendly links. I'd rather send them a nicely formatted list of times that actually work for me. My bot reads my calendars, accounts for travel time, meeting length, buffers and whether the meeting is in person or on Zoom, and gives me availability ready to forward.
+- **Reading Library and article reader.** I taught the bot my interests through a series of questions; it curates a daily mix of news, technology, AI and robotics. I can open articles in a Grok chat through a webhook, read them on screen or listen to them in a Grok voice on my way to class.
+- **MIT Dining Digest.** It knows the food I like, reads the dining hall menus and sends me a Telegram message telling me what is worth eating and where. I also use automations to order food and request a to-go box when I'll miss dinner at my fraternity.
+- **Meeting recording pipeline.** Recordings from Fireflies and Plaud become structured Notion pages with summaries, takeaways and action items. Grok 4.7 handles transcript processing, and a separate sweeper catches missed recordings.
+- **Telegram assistant and MCP Hub.** The original to-do shortcut evolved into an assistant that understands text, voice notes and photos. It can search or update Notion and use a shared set of tools for calendars, email and Drive.
+- **Camel.** I built an event reporting app and helped build a searchable archive linking Camel's events and promotional emails.
 
-## Models and tools
+## How I use Grok Bot today
 
-Two AI families do the work inside these projects. **Grok** listens (speech-to-text for my Telegram voice notes), talks (text-to-speech for article audio and Telegram voice replies), does the main processing in the meeting pipeline (Grok 4.7), words my When Free replies, and sorts my outgoing texts so my texting assistant can learn my style. **Claude** runs most of the agents, writes the email drafts and meeting-page updates, and picks the dining highlights.
+**Chief of Staff** is the bot I talk to most. It handles everything from to-dos and scheduling to booking rooms, tracking replies and coordinating projects. When another bot needs something from me, I can address its questions with Chief of Staff instead of juggling conversations.
 
-For building, I used Claude Code, Grok, Cursor and my Developer Grok Bot.
+Alongside it, I have specialist bots for travel, coursework, expenses, scheduling, reading, texting, development and even a **Stylist** that sends me two outfit suggestions every morning based on my wardrobe.
 
-**Stack:** n8n · Telegram · Notion · Cloudflare Workers and D1 · Google Calendar, Sheets and Drive · Supabase · GitHub Actions · Swift / Capacitor (iOS) · TypeScript, JavaScript, Python · Grok (xAI) and Claude
+For example, Grok Bot has helped me organize campus events from room booking through registration and follow-ups, manage a daily report of coursework deadlines, and plan a trip around the dates and cities where my friends will be traveling.
+
+## How I built it
+
+I used Claude Code, Grok, Cursor and my own Developer Grok Bot connected to GitHub. I initially relied heavily on Claude's API, but I've shifted more of my workloads to Grok as its performance has improved over the last few months and its token costs have become much more attractive for my use cases. Grok now powers speech-to-text, text-to-speech, transcript processing and other parts of the stack.
+
+**Stack:** Grok Bot · n8n · Telegram · Notion · Cloudflare Workers and D1 · Google Calendar, Sheets and Drive · Supabase · GitHub Actions · Swift / Capacitor (iOS) · TypeScript, JavaScript and Python
 
 ## By the numbers
 
-| | |
+| As of December 2026 | |
 |---|---|
+| Grok Bot usage | 12,047 messages since September 13 |
+| Grok Bot routines | 13 active, plus 7 custom skills |
 | Private repositories | 5 of my own, plus the Camel site repository I collaborate on |
-| Lines of code | about 77,000 (cloc; excludes JSON, Markdown, lockfiles and personal data files) |
-| By language | JavaScript 44,700 · TypeScript 10,600 · Python 10,600 · Swift 3,900 · HTML 2,600 · SQL 1,900 · CSS 1,400 |
-| n8n workflows | 30 active (35 not archived), 769 nodes in the active workflows |
-| Tests | 58 test files in the main automation repository |
-| Commits | 734 on the main branch of the main automation repository (Aug to Nov 2026) |
+| Lines of code | About 77,000 (excluding JSON, Markdown, lockfiles and personal data) |
+| n8n workflows | 30 active, with 769 nodes |
+| Tests | 58 test files in my main automation repository |
+| Commits | 734 on the main branch of my main automation repository from August to November 2026 |
+
+The code lives in private repositories. See [my projects portfolio](https://github.com/colinkleT/projects) for architecture diagrams, individual project write-ups and more examples of what my Grok Bots do, or read [the history of my workflows](https://github.com/colinkleT/projects/blob/main/HISTORY.md).
